@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataLens — Instant CSV Charts & Insights</title><meta name="description" content="Paste or upload any CSV and get beautiful charts, statistics and automatic insights in seconds. 100% private.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>"></head>
+<body>
+<header><div class="logo">📊 Data<span>Lens</span></div><span class="badge">CSV → Insight in 2 seconds</span></header>
+<main>
+<section class="hero"><h1>Your data, understood.<br><em>Instantly.</em></h1>
+<p>Paste a CSV or upload a file — DataLens charts it, summarises it and surfaces the insights. Everything runs locally; your data never leaves the tab.</p></section>
+
+<div class="card">
+<label>📋 Paste CSV data</label>
+<textarea id="csvIn" rows="8" placeholder="Month,Sales,Profit&#10;Jan,1200,340&#10;Feb,1500,410"></textarea>
+<div class="row wrap">
+<button class="ghost" id="sampleBtn">📄 Load sample sales data</button>
+<label class="upload ghost">📂 Upload .csv<input type="file" id="fileIn" accept=".csv,text/csv" hidden></label>
+<button class="primary" id="analyzeBtn">🔍 Analyze data</button>
+<span class="muted" id="parseInfo"></span>
+</div></div>
+
+<div id="dash" class="hidden">
+<div class="kpis" id="kpis"></div>
+
+<div class="card">
+<div class="row between wrap">
+<div class="controls">
+<label>X axis <select id="xSel"></select></label>
+<label>Y axis <select id="ySel"></select></label>
+</div>
+<div class="chart-types" id="chartTypes">
+<button data-type="bar" class="active">📊 Bar</button><button data-type="line">📈 Line</button><button data-type="pie">🥧 Pie</button><button data-type="area">🌊 Area</button>
+</div>
+</div>
+<canvas id="chart" width="980" height="420"></canvas>
+<div class="row"><button class="ghost" id="pngBtn">⬇️ Download chart PNG</button><button class="ghost" id="jsonBtn">⬇️ Download summary JSON</button></div>
+</div>
+
+<div class="grid2">
+<div class="card"><h3>💡 Auto insights</h3><div id="insights"></div></div>
+<div class="card"><h3>🧮 Column statistics</h3><div id="statsTable"></div></div>
+</div>
+
+<div class="card"><h3>🗄️ Data preview</h3><div class="table-wrap"><table id="dataTable"></table></div></div>
+</div>
+</main>
+<footer>Made with ❤️ by <a href="https://github.com/iliyasarete" target="_blank">@iliyasarete</a> · DataLens · MIT · Custom canvas chart engine — no libraries.</footer>
+<div id="toast"></div><script src="script.js"></script></body></html>
